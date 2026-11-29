@@ -119,7 +119,6 @@ configs/*.yaml
 configs/*.txt
 configs/eva_official/
 !configs/downstream_analysis.yaml
-!configs/image_pathology_segmentation_per_scale_sigmma.yaml
 !configs/image_pathology_task_sigmma.yaml
 !configs/in-house_linear_probing_sigmma.yaml
 !configs/in-house_retrieval_bleep.yaml
