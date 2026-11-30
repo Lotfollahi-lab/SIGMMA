@@ -2,13 +2,10 @@
 # Original code from: https://github.com/qkrdmsghk/TextSSL/blob/master/ssl_graphmodels/pyg_models/layers_docs.py#L102, https://github.com/qkrdmsghk/TextSSL/blob/master/ssl_graphmodels/utils/SSL_GCN.py
 
 import dgl
-from sympy import galois_group
 import torch
 from torch.nn import Parameter
 
-from typing import Union, Literal, Optional
-
-import dgl
+from typing import Literal
 
 
 # =====================================================================
