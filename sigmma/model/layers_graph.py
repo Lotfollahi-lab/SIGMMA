@@ -267,6 +267,8 @@ class StructureLearning(torch.nn.Module):
             edges_soft = dist.rsample()
             edges_hard = (edges_soft > self.threshold).float()
             y = (edges_hard - edges_soft).detach() + edges_soft
+            # Under bf16 autocast y can come out in bf16; edge weights are stored in fp32.
+            y = y.to(g.edata['weight'].dtype)
 
             inter_mask = (g.edata['weight'] == 0)
             u, v = g.edges()
@@ -339,19 +341,33 @@ class GRAPHLayer(torch.nn.Module):
         for layer in self.node_embedding:
             h = layer(h)
 
-        # Keep per-graph add_self_loop here (matches the original edge ordering for
-        # the SAGEConv that follows). SAGEConv with the 'lstm' aggregator
-        # consumes neighbours in their edge-tensor order, so a global-tail
-        # batched add_self_loop would shift each node's self-loop relative to
-        # its incoming neighbours and silently change the LSTM output. The
-        # hot-spot vectorization lives inside StructureLearning below.
-        g = dgl.batch([dgl.add_self_loop(gi) for gi in dgl.unbatch(g)])
-
+        # Weighted message passing as in TextSSL (layers_docs.py L137):
+        #   convs(x, edge_index[:, w != 0], edge_weight=w[w != 0])
+        # Only intra-sub-FOV edges (weight 1) and edges accepted by structure
+        # learning (weight y, straight-through) carry messages, plus one
+        # self-loop per node with weight 1. Edges are filtered, not just
+        # zero-weighted, because the LSTM aggregator would still consume zero
+        # messages (and mean aggregation would count them in the degree).
+        g_mp, ew = self._message_passing_graph(g)
         for i in range(self.num_gnn_layers):
-            h = self.convs[i](g, h)
+            h = self.convs[i](g_mp, h, edge_weight=ew.to(h.dtype))
             h = self.activation(h)
         g = self.sls(g, h, layer_id=layer_id)
         return g, h
+
+    @staticmethod
+    def _message_passing_graph(g):
+        """Graph and edge weights for message passing: edges with weight != 0
+        (intra-sub-FOV and accepted edges) plus one weight-1 self-loop per node."""
+        w = g.edata['weight']
+        u, v = g.edges()
+        keep = (w != 0) & (u != v)
+        n = g.num_nodes()
+        loop = torch.arange(n, device=u.device, dtype=u.dtype)
+        g_mp = dgl.graph((torch.cat([u[keep], loop]), torch.cat([v[keep], loop])),
+                         num_nodes=n, idtype=g.idtype, device=u.device)
+        ew = torch.cat([w[keep], torch.ones(n, device=w.device, dtype=w.dtype)])
+        return g_mp, ew
 
 
 class BaseGRAPHLayer(torch.nn.Module):
