@@ -29,7 +29,6 @@ model:
     - qkv
     - proj
     bias: none
-    per_scale: false
 test:
   batch_size: 1
   num_workers: 0

@@ -83,8 +83,8 @@ continuing.
 Download the {download}`example configuration <../_static/examples/quickstart.yaml>`
 and save it as `quickstart.yaml` in `ROOT`. Its model section reproduces the
 architecture in the worked notebooks; replace it with the configuration for
-your checkpoint if different. In particular, do not change LoRA `per_scale`
-just to suppress a checkpoint-loading error.
+your checkpoint if different. Do not edit architecture fields just to
+suppress a checkpoint-loading error.
 
 Continue in the same Python session:
 
