@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/logo/sigmma_logo_dark.svg">
-    <img src="docs/_static/logo/sigmma_logo.svg" alt="SIGMMA" width="420">
-  </picture>
+  <img src="docs/_static/logo/sigmma_logo_readme.svg" alt="SIGMMA" width="450">
 </p>
 
 <!-- pypi-start: the PyPI description begins below this line (logo omitted) -->
