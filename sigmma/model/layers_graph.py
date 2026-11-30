@@ -263,10 +263,16 @@ class StructureLearning(torch.nn.Module):
             g.apply_edges(lambda edges: {'learned_edge_weight': edges.data['learned_edge_weight'] + edges.data['weight']})
             edges_soft = dgl.nn.functional.edge_softmax(g, g.edata['learned_edge_weight'])
             probs = edges_soft
-            dist = torch.distributions.relaxed_bernoulli.RelaxedBernoulli(self.temperature, probs=probs)
-            edges_soft = dist.rsample()
-            edges_hard = (edges_soft > self.threshold).float()
-            y = (edges_hard - edges_soft).detach() + edges_soft
+            if self.training:
+                # Training: relaxed-Bernoulli sample + straight-through estimator.
+                dist = torch.distributions.relaxed_bernoulli.RelaxedBernoulli(self.temperature, probs=probs)
+                edges_soft = dist.rsample()
+                edges_hard = (edges_soft > self.threshold).float()
+                y = (edges_hard - edges_soft).detach() + edges_soft
+            else:
+                # Inference: deterministic expected edge weight,
+                # E[1(sample > threshold)] = p, so embeddings are reproducible.
+                y = probs
             # Under bf16 autocast y can come out in bf16; edge weights are stored in fp32.
             y = y.to(g.edata['weight'].dtype)
 
