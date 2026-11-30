@@ -81,7 +81,7 @@ class StructureLearning(torch.nn.Module):
             batch_num_nodes,
         )
 
-        BLOCK = 2 * (layer_id + 1)
+        BLOCK = 2 ** (layer_id + 1)
         x_pos = g.ndata['x_pos']
         y_pos = g.ndata['y_pos']
         bx = torch.div(x_pos, BLOCK, rounding_mode='floor')
@@ -280,7 +280,7 @@ class StructureLearning(torch.nn.Module):
             u, v = g.edges()
             x_pos = g.ndata['x_pos']
             y_pos = g.ndata['y_pos']
-            BLOCK = 2 * (layer_id + 1)
+            BLOCK = 2 ** (layer_id + 1)
             bx = torch.div(x_pos, BLOCK, rounding_mode='floor')
             by = torch.div(y_pos, BLOCK, rounding_mode='floor')
             bx_u, bx_v = bx[u], bx[v]
