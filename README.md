@@ -89,7 +89,7 @@ check, not an editable install that could hide missing package files.
 Conda binaries passed SIGMMA wheel installation, `pip check`, core imports,
 graph forward/backward checks on CPU and A100 CUDA 12.1, and all four CLI
 `--help` checks. See [the tested Conda route](https://sigmma.readthedocs.io/en/latest/installation.html#validated-conda-route)
-and `packaging_outputs/conda_validation_20261112/` for commands and evidence.
+for commands.
 This validated an earlier local wheel build, not the published 0.1.0 artifact
 or model accuracy. Direct DGL pip wheel installation remains unverified: `data.dgl.ai`
 still terminates TLS before sending a certificate. Previous GPU gradient

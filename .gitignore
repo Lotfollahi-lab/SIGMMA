@@ -217,6 +217,7 @@ scripts/tcga_tsr/
 dist/
 build/
 *.egg-info/
+packaging_outputs/
 
 # benchmarks/src is package source, not the top-level src scratch dir
 !benchmarks/src/

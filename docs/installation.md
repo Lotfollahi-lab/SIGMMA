@@ -59,7 +59,8 @@ SciPy loaded an older system `libstdc++.so.6` lacking `CXXABI_1.3.15`.
 No model code or installed package metadata was modified. DGL's Python
 distribution versions are `2.4.0` and `2.4.0+cu121`, satisfying SIGMMA's existing
 dependency. Full inventories, Conda provenance, wheel hashes, initial failures,
-and passing results are recorded in `packaging_outputs/conda_validation_20261112/`.
+and passing results are kept in the git history (commit `8d582a5`,
+`packaging_outputs/conda_validation_20261112/`).
 
 ## Direct pip route (DGL host currently unavailable)
 
