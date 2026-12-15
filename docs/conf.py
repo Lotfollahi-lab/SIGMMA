@@ -12,7 +12,7 @@ try:
     from importlib.metadata import version as _v
     release = _v("sigmma")
 except Exception:
-    release = "0.1.0"
+    release = "0.1.1"
 version = release
 
 extensions = [
