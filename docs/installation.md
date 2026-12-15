@@ -41,7 +41,7 @@ Then, in the chosen environment:
 # Prefer the environment's C++ runtime over an older system libstdc++.
 export LD_LIBRARY_PATH="$CONDA_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export DGLBACKEND=pytorch
-python -m pip install sigmma==0.1.0
+python -m pip install sigmma==0.1.1
 python -m pip check
 sigmma-train --help
 sigmma-retrieval --help
@@ -91,7 +91,7 @@ python -m pip install 'dgl==2.4.0+cu121' --find-links https://data.dgl.ai/wheels
 Then install the published package:
 
 ```bash
-python -m pip install sigmma==0.1.0
+python -m pip install sigmma==0.1.1
 python -m pip check
 ```
 
