@@ -11,10 +11,11 @@
 [![Docs](https://img.shields.io/badge/Docs-Read%20the%20Docs-8ca1af)](https://sigmma.readthedocs.io/)
 [![PyPI](https://img.shields.io/pypi/v/sigmma?color=2563eb)](https://pypi.org/project/sigmma/)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-SIGMMA--141M-ffcc4d)](https://huggingface.co/lotfollahi-lab/SIGMMA-141M)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-SIGMMA--76M-ffcc4d)](https://huggingface.co/lotfollahi-lab/SIGMMA-76M)
 [![Python](https://img.shields.io/badge/Python-3.11-3776ab)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey)](https://github.com/Lotfollahi-lab/SIGMMA/blob/main/LICENSE)
 
-[Preprint](https://www.biorxiv.org/content/10.64898/2026.12.17.774243v1) · [Documentation](https://sigmma.readthedocs.io/) · [Model weights](https://huggingface.co/lotfollahi-lab/SIGMMA-141M) · [Installation](#installation) · [Quick start](#quick-start) · [Downstream tasks](#downstream-tasks) · [Citation](#citation)
+[Preprint](https://www.biorxiv.org/content/10.64898/2026.12.17.774243v1) · [Documentation](https://sigmma.readthedocs.io/) · [Model weights](#3-pretrained-sigmma-weights-optional) · [Installation](#installation) · [Quick start](#quick-start) · [Downstream tasks](#downstream-tasks) · [Citation](#citation)
 
 </div>
 
@@ -215,12 +216,18 @@ model terms; SIGMMA does not redistribute the weights.
 
 ### 3. Pretrained SIGMMA weights (optional)
 
-Pretrained SIGMMA weights are available on Hugging Face as
-[lotfollahi-lab/SIGMMA-141M](https://huggingface.co/lotfollahi-lab/SIGMMA-141M)
-(CC BY-NC-ND 4.0, non-commercial academic research only). The repository holds
-the SIGMMA-specific weights as a `safetensors` adapter together with the model
-`config.yaml`; the UNI2-h backbone is not included and must be downloaded as
-described above. See the model card for loading instructions and limitations.
+Pretrained SIGMMA weights are available on Hugging Face
+(CC BY-NC-ND 4.0, non-commercial academic research only):
+
+| Model | Training data | Notes |
+|---|---|---|
+| [SIGMMA-141M](https://huggingface.co/lotfollahi-lab/SIGMMA-141M) | HST-Corpus-141M: 640 Xenium sections, ~141.7M cells (in-house and HEST-1k) | Trained on every section with no held-out split; do not benchmark it on HST-Corpus-141M sections |
+| [SIGMMA-76M](https://huggingface.co/lotfollahi-lab/SIGMMA-76M) | HST-Corpus-76M: 353 in-house Xenium sections, ~76M cells | A held-out test split (55 sections) was used for benchmarking |
+
+Each repository holds the SIGMMA-specific weights as a `safetensors` adapter
+together with the model `config.yaml`; the UNI2-h backbone is not included and
+must be downloaded as described above. See each model card for loading
+instructions and limitations.
 
 ## Quick start
 
