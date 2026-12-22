@@ -7,12 +7,13 @@
 
 **SIGMMA: Spatial transcriptome–histology Image representation learning via hierarchical Graph-based Multi-scale Multi-modal Alignment**
 
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.12.17.774243-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.12.17.774243v1)
 [![Docs](https://img.shields.io/badge/Docs-Read%20the%20Docs-8ca1af)](https://sigmma.readthedocs.io/)
 [![PyPI](https://img.shields.io/pypi/v/sigmma?color=2563eb)](https://pypi.org/project/sigmma/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776ab)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey)](https://github.com/Lotfollahi-lab/SIGMMA/blob/main/LICENSE)
 
-[Documentation](https://sigmma.readthedocs.io/) · [Installation](#installation) · [Quick start](#quick-start) · [Downstream tasks](#downstream-tasks) · [Citation](#citation)
+[Preprint](https://www.biorxiv.org/content/10.64898/2026.12.17.774243v1) · [Documentation](https://sigmma.readthedocs.io/) · [Installation](#installation) · [Quick start](#quick-start) · [Downstream tasks](#downstream-tasks) · [Citation](#citation)
 
 </div>
 
@@ -360,7 +361,22 @@ require the benchmark package.
 
 ## Citation
 
-The manuscript is in preparation; a citation will be added upon publication.
+If you use SIGMMA in your research, please cite our preprint:
+
+> Jeong, D., Leonardi, C., Sallese, M. R., *et al.* Multiscale histopathology informed by
+> spatial transcriptomics enables virtual patient and tissue phenotyping. *bioRxiv* (2026).
+> [doi:10.64898/2026.12.17.774243](https://doi.org/10.64898/2026.12.17.774243)
+
+```bibtex
+@article{jeong2026multiscale,
+  title   = {Multiscale histopathology informed by spatial transcriptomics enables virtual patient and tissue phenotyping},
+  author  = {Jeong, Dabin and Leonardi, Carlo and Sallese, Marta Rosa and others},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.12.17.774243},
+  url     = {https://www.biorxiv.org/content/10.64898/2026.12.17.774243v1}
+}
+```
 
 ## License
 
